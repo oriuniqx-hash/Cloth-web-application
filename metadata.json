@@ -1,0 +1,8 @@
+{
+  "name": "Clothing Brand E-Commerce",
+  "description": "A high-fashion, premium e-commerce platform for a minimalist clothing brand, featuring an interactive shopping cart, secure checkout flow, and comprehensive user profile management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

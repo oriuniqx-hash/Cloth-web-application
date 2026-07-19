@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Address": {
+      "title": "Address",
+      "description": "Bespoke customer address details",
+      "type": "object",
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "country": { "type": "string" }
+      },
+      "required": ["street", "city", "state", "postalCode", "country"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile at Källan Menswear Atelier",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "shippingAddress": { "$ref": "#/entities/Address" },
+        "billingAddress": { "$ref": "#/entities/Address" },
+        "preferences": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["firstName", "lastName", "email"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "An item in the shopping cart",
+      "type": "object",
+      "properties": {
+        "product": { "type": "object" },
+        "quantity": { "type": "integer" },
+        "selectedSize": { "type": "string" }
+      },
+      "required": ["product", "quantity", "selectedSize"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A menswear order placed by an authenticated user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/entities/CartItem" }
+        },
+        "subtotal": { "type": "number" },
+        "shipping": { "type": "number" },
+        "tax": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Processing", "Shipped", "Delivered", "Returned"]
+        },
+        "shippingAddress": { "$ref": "#/entities/Address" },
+        "paymentMethod": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "last4": { "type": "string" }
+          },
+          "required": ["type", "last4"]
+        }
+      },
+      "required": ["id", "userId", "date", "items", "subtotal", "shipping", "tax", "total", "status", "shippingAddress"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Atelier bespoke fitting and measurement slot bookings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhone": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["Fitting", "Measurement", "Sartorial Consultation", "Fabric Selection"]
+        },
+        "notes": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Rescheduled", "Completed", "Cancelled"]
+        },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "userEmail", "userName", "userPhone", "date", "time", "type", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles keyed by unique user UID"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Atelier order records keyed by unique order ID"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Atelier bespoke bookings keyed by booking ID"
+    }
+  }
+}

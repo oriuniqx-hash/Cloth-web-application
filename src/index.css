@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+  
+  --color-gold: #D4AF37;
+  --color-gold-hover: #e5c158;
+}
+
+body {
+  background-color: #080808 !important;
+  color: #e5e5e5 !important;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* ==========================================================================
+   ELEGANT DARK OVERRIDES
+   ========================================================================== */
+
+/* 1. Global backgrounds mapping to deep premium dark styles */
+body,
+#kallan-studio-app,
+.min-h-screen,
+.bg-neutral-100 {
+  background-color: #080808 !important;
+}
+
+/* Cards, drawers, form panels, overlays */
+.bg-\[\#fdfbf7\],
+.bg-white,
+.bg-neutral-50,
+.bg-\[\#fcfaf5\],
+.bg-\[\#fbf9f4\],
+.bg-\[\#f4f0e8\],
+#shopping-bag-drawer,
+#mobile-drawer,
+[id^="product-details-modal-"],
+#user-profile-management-modal,
+[id^="product-card-"],
+#checkout-success-view,
+.lg\:col-span-7,
+.lg\:col-span-5 {
+  background-color: #0c0c0c !important;
+}
+
+/* Backdrop transparency layer */
+.bg-neutral-900\/60 {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Header special translucent blend */
+#main-header {
+  background-color: rgba(8, 8, 8, 0.85) !important;
+  border-bottom-color: #1a1a1a !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* 2. Unified borders style */
+.border,
+.border-b,
+.border-t,
+.border-l,
+.border-r,
+.border-\[\#ece7de\],
+.border-\[\#f4f0e8\],
+.border-neutral-200,
+.border-neutral-100,
+.divide-y > * {
+  border-color: #1a1a1a !important;
+}
+
+/* Form focus styles */
+input,
+select,
+textarea {
+  background-color: #080808 !important;
+  border-color: #1d1d1d !important;
+  color: #ffffff !important;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #D4AF37 !important;
+  outline: none !important;
+}
+
+/* 3. Text & Contrast Color Adjustments */
+.text-neutral-900,
+.text-neutral-800,
+.text-neutral-700,
+.text-black,
+.text-neutral-950,
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff !important;
+}
+
+.text-neutral-600,
+.text-neutral-500 {
+  color: #bbbbbb !important;
+}
+
+.text-neutral-400 {
+  color: #777777 !important;
+}
+
+/* Stars / Rating highlight with premium gold */
+.text-amber-500,
+.text-yellow-500 {
+  color: #D4AF37 !important;
+}
+
+/* 4. Luxury Gold buttons, badges, & active states */
+.bg-neutral-900 {
+  background-color: #D4AF37 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease !important;
+}
+
+.bg-neutral-900:hover {
+  background-color: #e5c158 !important;
+  transform: translateY(-1px);
+}
+
+/* Secondary ghost or outline buttons styled with gold border */
+button.border-neutral-900,
+button.border-black,
+button.text-neutral-900,
+.text-neutral-900 {
+  border-color: #D4AF37 !important;
+  color: #D4AF37 !important;
+}
+
+button.border-neutral-900:hover,
+button.text-neutral-900:hover {
+  color: #e5c158 !important;
+  border-color: #e5c158 !important;
+}
+
+/* Active Category item underlines */
+div[class*="bg-neutral-900"],
+span[class*="bg-neutral-900"],
+.bg-neutral-900 {
+  background-color: #D4AF37 !important;
+}
+
+/* Cart notification badge */
+#cart-badge {
+  background-color: #D4AF37 !important;
+  color: #000000 !important;
+}
+
+/* Profile modal active sidebar tab in pure Gold styling */
+#user-profile-management-modal button[id^="tab-profile-"].bg-neutral-900 {
+  background-color: #D4AF37 !important;
+  color: #000000 !important;
+}
+
+/* Step tracker icons */
+[id^="stepper-circle-"].bg-neutral-950 {
+  background-color: #D4AF37 !important;
+  border-color: #D4AF37 !important;
+  color: #000000 !important;
+}
+
+/* Category Filter Button Overrides for perfect high-contrast readability */
+[id^="btn-filter-"] {
+  background-color: #121212 !important;
+  border-color: #222222 !important;
+  color: #e5e5e5 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.15em !important;
+  transition: all 0.2s ease-in-out !important;
+}
+[id^="btn-filter-"]:hover {
+  border-color: #D4AF37 !important;
+  color: #ffffff !important;
+}
+[id^="btn-filter-"][class*="bg-neutral-900"],
+[id^="btn-filter-"].bg-neutral-900 {
+  background-color: #D4AF37 !important;
+  border-color: #D4AF37 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* Product Card Select Option Button Overrides */
+[id^="btn-card-select-"] {
+  color: #D4AF37 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  transition: color 0.2s ease !important;
+}
+[id^="btn-card-select-"]:hover {
+  color: #e5c158 !important;
+}
+
+/* Emerald green state accents (successes, ticks) */
+.text-emerald-700 {
+  color: #34d399 !important;
+}
+.bg-emerald-50, .bg-emerald-600 {
+  background-color: rgba(52, 211, 153, 0.15) !important;
+  color: #34d399 !important;
+}
+.border-emerald-100, .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}
+
+/* Custom scrollbars for luxury minimalist layout */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
